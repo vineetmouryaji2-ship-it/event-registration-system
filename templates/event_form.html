@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Event edit' if ev else 'New event' }} - CampusEvents{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ 'Edit Event' if ev else 'new event' }}</h1>
+  <form method="post" class="form">
+    <label>Title <input type="text" name="title" required value="{{ ev.title if ev else '' }}"></label>
+    <label>Description <textarea name="description" rows="5">{{ ev.description if ev else '' }}</textarea></label>
+    <label>Date <input type="date" name="event_date" required value="{{ ev.event_date if ev else '' }}"></label>
+    <label>Venue <input type="text" name="venue" required value="{{ ev.venue if ev else '' }}"></label>
+    <label>Seat limit <input type="number" name="seat_limit" min="1" required value="{{ ev.seat_limit if ev else '' }}"></label>
+    <div class="row">
+      <button type="submit" class="btn">{{ 'Save changes' if ev else 'Event banayein' }}</button>
+      <a href="{{ url_for('admin_dashboard') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

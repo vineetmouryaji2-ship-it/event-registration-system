@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card wide">
+  <h1>{{ ev.title }}</h1>
+  <p class="meta">📅 {{ ev.event_date }} &nbsp; 📍 {{ ev.venue }}</p>
+  <p>{{ ev.description }}</p>
+  <p class="seats {{ 'full' if taken >= ev.seats }}">Seats: {{ taken }} / {{ ev.seats }}</p>
+  {% if taken < ev.seats %}
+  <form method="post">
+    <input name="name" placeholder="Full Name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="roll_no" placeholder="Roll No">
+    <input name="branch" placeholder="Branch (e.g. CSE)">
+    <button class="btn" type="submit">Register Now</button>
+  </form>
+  {% else %}<p class="flash error">Seats full ho chuki hain.</p>{% endif %}
+  <a href="{{ url_for('index') }}">← Back to events</a>
+</div>
+{% endblock %}

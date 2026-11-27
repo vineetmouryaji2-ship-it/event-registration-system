@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Registrations - CampusEvents{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>{{ ev.title }}</h1>
+    <p class="meta">{{ rows|length }} of {{ ev.seat_limit }} seats bhari</p>
+  </div>
+  <a class="btn" href="{{ url_for('admin_download_csv', event_id=ev.id) }}">CSV download</a>
+</section>
+{% if rows %}
+<div class="table-wrap">
+<table>
+  <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Roll no</th><th>Branch</th><th>Registered at</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ loop.index }}</td><td>{{ r.name }}</td><td>{{ r.email }}</td><td>{{ r.roll_no }}</td><td>{{ r.branch }}</td><td>{{ r.registered_at }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty">Abhi kisi ne register nahi kiya.</div>
+{% endif %}
+<p><a href="{{ url_for('admin_dashboard') }}">Dashboard par wapas</a></p>
+{% endblock %}

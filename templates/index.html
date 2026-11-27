@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Upcoming Events</h1>
+<div class="grid">
+  {% for e in events %}
+  <div class="card">
+    <h3>{{ e.title }}</h3>
+    <p class="meta">📅 {{ e.event_date }} &nbsp; 📍 {{ e.venue }}</p>
+    <p>{{ e.description }}</p>
+    <p class="seats {{ 'full' if e.taken >= e.seats }}">Seats: {{ e.taken }} / {{ e.seats }}</p>
+    <a class="btn" href="{{ url_for('event', eid=e.id) }}">{{ 'Full' if e.taken >= e.seats else 'Register' }}</a>
+  </div>
+  {% else %}<p>Abhi koi event nahi hai.</p>{% endfor %}
+</div>
+{% endblock %}

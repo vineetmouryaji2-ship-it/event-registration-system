@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ ev.title }} - CampusEvents{% endblock %}
+{% block content %}
+{% set left = ev.seat_limit - ev.taken %}
+<article class="card">
+  <h1>{{ ev.title }}</h1>
+  <p class="meta">{{ ev.event_date }} &middot; {{ ev.venue }}</p>
+  <p class="desc">{{ ev.description or "Is event ka vivaran abhi nahi diya gaya." }}</p>
+  <p class="seats {{ 'full' if left <= 0 else '' }}">
+    {% if left <= 0 %}Seats full{% else %}{{ left }} of {{ ev.seat_limit }} seats left{% endif %}
+  </p>
+  <div class="bar"><span style="width: {{ [ (ev.taken / ev.seat_limit * 100)|round|int, 100 ]|min }}%"></span></div>
+
+  <div class="row">
+    {% if not g.user %}
+      <a class="btn" href="{{ url_for('login', next=request.path) }}">Login karke register karein</a>
+    {% elif g.user.role == 'admin' %}
+      <a class="btn" href="{{ url_for('admin_registrations', event_id=ev.id) }}">Registered list dekhein</a>
+    {% elif joined %}
+      <span class="badge">Aap registered hain</span>
+      <form method="post" action="{{ url_for('cancel_registration', event_id=ev.id) }}" data-confirm="Registration cancel karein?">
+        <button class="btn danger" type="submit">Cancel registration</button>
+      </form>
+    {% elif left <= 0 %}
+      <button class="btn" disabled>Seats full</button>
+    {% else %}
+      <form method="post" action="{{ url_for('join_event', event_id=ev.id) }}">
+        <button class="btn" type="submit">Register karein</button>
+      </form>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

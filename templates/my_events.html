@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}My events - CampusEvents{% endblock %}
+{% block content %}
+<section class="page-head"><h1>Mere events</h1></section>
+{% set mine = [] %}
+{% if events %}
+<ul class="event-list">
+  {% for ev in events %}{% include "_event_card.html" %}{% endfor %}
+</ul>
+{% else %}
+<div class="empty">Aapne abhi kisi event me register nahi kiya. <a href="{{ url_for('index') }}">Events dekhein</a></div>
+{% endif %}
+{% endblock %}

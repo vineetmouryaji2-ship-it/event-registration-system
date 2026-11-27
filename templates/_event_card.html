@@ -1,0 +1,18 @@
+{% set left = ev.seat_limit - ev.taken %}
+<li class="event">
+  <div class="date-block">
+    <span class="day">{{ ev.event_date[8:10] }}</span>
+    <span class="mon">{{ ev.event_date[:7] }}</span>
+  </div>
+  <div class="event-main">
+    <h2><a href="{{ url_for('event_detail', event_id=ev.id) }}">{{ ev.title }}</a></h2>
+    <p class="meta">{{ ev.venue }}</p>
+    <p class="seats {{ 'full' if left <= 0 else '' }}">
+      {% if left <= 0 %}Seats full{% else %}{{ left }} of {{ ev.seat_limit }} seats left{% endif %}
+    </p>
+    <div class="bar"><span style="width: {{ [ (ev.taken / ev.seat_limit * 100)|round|int, 100 ]|min }}%"></span></div>
+  </div>
+  <div class="event-side">
+    {% if ev.id in mine %}<span class="badge">Registered</span>{% endif %}
+  </div>
+</li>

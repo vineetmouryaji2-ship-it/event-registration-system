@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign up - CampusEvents{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Student account</h1>
+  <form method="post" class="form">
+    <label>Poora naam <input type="text" name="name" required autofocus></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Roll number <input type="text" name="roll_no"></label>
+    <label>Branch (jaise CSE) <input type="text" name="branch"></label>
+    <label>Password <input type="password" name="password" minlength="6" required></label>
+    <button type="submit" class="btn">Account banayein</button>
+  </form>
+  <p class="alt">Pehle se account hai? <a href="{{ url_for('login') }}">Login kijiye</a></p>
+</section>
+{% endblock %}

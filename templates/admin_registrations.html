@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ ev.title }} — Registrations</h1>
+<p><a class="btn small" href="{{ url_for('download_csv', eid=ev.id) }}">⬇ Download CSV</a>
+   <a href="{{ url_for('admin') }}">← Back</a></p>
+<table>
+  <tr><th>#</th><th>Name</th><th>Email</th><th>Roll No</th><th>Branch</th></tr>
+  {% for r in regs %}
+  <tr><td>{{ loop.index }}</td><td>{{ r.name }}</td><td>{{ r.email }}</td><td>{{ r.roll_no }}</td><td>{{ r.branch }}</td></tr>
+  {% else %}<tr><td colspan="5"> There No registration now .</td></tr>{% endfor %}
+</table>
+{% endblock %}
